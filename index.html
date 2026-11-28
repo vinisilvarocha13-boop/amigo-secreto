@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amigo Secreto</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f3;
+      color: #24352c;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      width: 100%;
+      max-width: 430px;
+      padding: 35px 25px;
+      border-radius: 18px;
+      box-shadow: 0 8px 30px #0000000d;
+      text-align: center;
+    }
+
+    .icon {
+      font-size: 55px;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-size: 29px;
+      margin-bottom: 10px;
+      color: #205c40;
+    }
+
+    p {
+      color: #777;
+      margin-bottom: 25px;
+      line-height: 1.5;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #ddd;
+      border-radius: 9px;
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      background: #205c40;
+      color: white;
+      border: none;
+      border-radius: 9px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #17452f;
+    }
+
+    .footer {
+      margin-top: 25px;
+      font-size: 12px;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="icon">🎁</div>
+
+    <h1>Amigo Secreto</h1>
+
+    <p>
+      A magia do Natal fica ainda melhor
+      quando compartilhada!
+    </p>
+
+    <input
+      type="text"
+      placeholder="Digite seu nome"
+      id="nome"
+    >
+
+    <button onclick="alert('Nosso sorteio está sendo preparado!')">
+      Descobrir meu amigo secreto
+    </button>
+
+    <div class="footer">
+      Esse é seu amigo secreto
+    </div>
+  </div>
+
+</body>
+</html>
