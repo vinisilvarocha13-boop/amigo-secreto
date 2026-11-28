@@ -2,112 +2,264 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Amigo Secreto</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: #f4f6f3;
-      color: #24352c;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
-
-    .container {
-      background: white;
-      width: 100%;
-      max-width: 430px;
-      padding: 35px 25px;
-      border-radius: 18px;
-      box-shadow: 0 8px 30px #0000000d;
-      text-align: center;
-    }
-
-    .icon {
-      font-size: 55px;
-      margin-bottom: 15px;
-    }
-
-    h1 {
-      font-size: 29px;
-      margin-bottom: 10px;
-      color: #205c40;
-    }
-
-    p {
-      color: #777;
-      margin-bottom: 25px;
-      line-height: 1.5;
-    }
-
-    input {
-      width: 100%;
-      padding: 14px;
-      border: 1px solid #ddd;
-      border-radius: 9px;
-      font-size: 16px;
-      margin-bottom: 12px;
-    }
-
-    button {
-      width: 100%;
-      padding: 15px;
-      background: #205c40;
-      color: white;
-      border: none;
-      border-radius: 9px;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    button:hover {
-      background: #17452f;
-    }
-
-    .footer {
-      margin-top: 25px;
-      font-size: 12px;
-      color: #aaa;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amigo Secreto</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,sans-serif;
+  background:#f3f6f2;color:#26372d;
+  min-height:100vh;display:flex;
+  justify-content:center;align-items:center;padding:20px
+}
+.container{
+  background:white;width:100%;max-width:460px;
+  padding:30px 24px;border-radius:20px;
+  box-shadow:0 8px 35px #00000010
+}
+header{text-align:center;margin-bottom:28px}
+header .gift{font-size:48px;margin-bottom:12px}
+h1{color:#205c40;font-size:29px;margin-bottom:8px}
+.subtitle{color:#78827b;font-size:14px;line-height:1.5}
+.tabs{display:flex;gap:8px;margin-bottom:22px}
+.tab{
+  flex:1;padding:12px;border:1px solid #dce5dd;
+  background:white;border-radius:9px;color:#526258;
+  cursor:pointer;font-weight:bold
+}
+.tab.active{background:#205c40;color:white;border-color:#205c40}
+h2{font-size:19px;margin-bottom:12px}
+label{display:block;font-size:13px;font-weight:bold;margin:14px 0 7px}
+input,textarea{
+  width:100%;padding:13px;border:1px solid #d8e0d9;
+  border-radius:9px;font-size:15px;outline:none;
+  font-family:inherit
+}
+input:focus,textarea:focus{border-color:#39835c}
+textarea{resize:vertical;min-height:145px;line-height:1.7}
+button{
+  border:0;border-radius:9px;padding:14px;
+  background:#205c40;color:white;font-weight:bold;
+  font-size:15px;cursor:pointer
+}
+button:disabled{opacity:.55;cursor:wait}
+.primary{width:100%;margin-top:16px}
+.secondary{background:#edf3ee;color:#205c40}
+.panel{display:none}
+.panel.active{display:block}
+.note{font-size:12px;color:#7b857d;line-height:1.5;margin-top:10px}
+.message{
+  margin-top:15px;padding:12px;border-radius:9px;
+  background:#f0f5f0;color:#285c3e;
+  font-size:14px;line-height:1.5;display:none;
+  overflow-wrap:anywhere
+}
+.message.error{background:#fff0ef;color:#a33730}
+.result{
+  margin-top:20px;padding:24px 15px;
+  border-radius:13px;background:#edf5ee;text-align:center
+}
+.result strong{display:block;font-size:25px;color:#205c40;margin-top:12px}
+.link-item{
+  border:1px solid #e1e8e1;padding:12px;
+  border-radius:10px;margin-top:12px;
+  overflow-wrap:anywhere
+}
+.link-item button{width:100%;margin-top:9px}
+.footer{text-align:center;color:#a1aaa3;font-size:11px;margin-top:25px}
+</style>
 </head>
 <body>
+<div class="container">
+<header>
+  <div class="gift">🎁</div>
+  <h1>Amigo Secreto</h1>
+  <p class="subtitle">A surpresa está esperando por você!</p>
+</header>
 
-  <div class="container">
-    <div class="icon">🎁</div>
+<div id="normalTabs" class="tabs">
+  <button class="tab active" id="adminTab" onclick="showPanel('admin')">Administrador</button>
+  <button class="tab" id="participantTab" onclick="showPanel('participant')">Participante</button>
+</div>
 
-    <h1>Amigo Secreto</h1>
+<section id="admin" class="panel active">
+  <h2>Organizar sorteio</h2>
+  <p class="subtitle">Digite o nome de todos os participantes, um por linha.</p>
 
-    <p>
-      A magia do Natal fica ainda melhor
-      quando compartilhada!
-    </p>
+  <label for="names">Participantes</label>
+  <textarea id="names" placeholder="Vinícius&#10;Vitória&#10;João&#10;Maria"></textarea>
 
-    <input
-      type="text"
-      placeholder="Digite seu nome"
-      id="nome"
-    >
+  <label for="password">Senha do administrador</label>
+  <input id="password" type="password" placeholder="Sua senha de administrador">
 
-    <button onclick="alert('Nosso sorteio está sendo preparado!')">
-      Descobrir meu amigo secreto
-    </button>
+  <button class="primary" id="drawButton" onclick="createDraw()">Realizar sorteio 🎲</button>
+  <div id="adminMessage" class="message"></div>
+  <div id="links"></div>
+</section>
 
-    <div class="footer">
-      Esse é seu amigo secreto
-    </div>
-  </div>
+<section id="participant" class="panel">
+  <h2>Descubra seu amigo secreto</h2>
+  <p class="subtitle">Acesse pelo seu link individual para revelar quem você tirou.</p>
+  <button class="primary" onclick="reveal()">Revelar meu amigo secreto 🎁</button>
+  <div id="participantMessage" class="message"></div>
+  <div id="result"></div>
+</section>
 
+<div class="footer">Feito com ❤️ para compartilhar momentos especiais.</div>
+</div>
+
+<script>
+const PROJECT_URL = "https://gccoiuuufwehzrvqymzb.supabase.co";
+const PUBLISHABLE_KEY = "sb_publishable_c7q0nKIBQh_aP5jPSFiWOw_JReyYy81";
+const FUNCTION_URL = PROJECT_URL + "/functions/v1/amigo-secreto";
+
+function showPanel(name){
+  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+  document.getElementById(name).classList.add("active");
+  document.getElementById(name==="admin"?"adminTab":"participantTab").classList.add("active");
+}
+
+function message(id,text,error=false){
+  const el=document.getElementById(id);
+  el.textContent=text;
+  el.className="message"+(error?" error":"");
+  el.style.display="block";
+}
+
+async function callFunction(data){
+  const response=await fetch(FUNCTION_URL,{
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json",
+      "apikey":PUBLISHABLE_KEY,
+      "Authorization":"Bearer "+PUBLISHABLE_KEY
+    },
+    body:JSON.stringify(data)
+  });
+
+  const result=await response.json();
+  if(!response.ok) throw new Error(result.error||"Não foi possível concluir a operação.");
+  return result;
+}
+
+async function createDraw(){
+  const button=document.getElementById("drawButton");
+  const names=document.getElementById("names").value
+    .split("\n").map(n=>n.trim()).filter(Boolean);
+  const password=document.getElementById("password").value;
+  document.getElementById("links").innerHTML="";
+
+  if(names.length<2){
+    message("adminMessage","Adicione pelo menos dois participantes.",true);
+    return;
+  }
+  if(!password){
+    message("adminMessage","Digite a senha do administrador.",true);
+    return;
+  }
+
+  button.disabled=true;
+  button.textContent="Realizando sorteio...";
+
+  try{
+    const data=await callFunction({
+      action:"create",
+      names,
+      password
+    });
+
+    message("adminMessage","Sorteio realizado com sucesso! Envie cada link individualmente.");
+    const container=document.getElementById("links");
+
+    data.participants.forEach(person=>{
+      const url=new URL(window.location.href);
+      url.search="";
+      url.searchParams.set("token",person.token);
+
+      const item=document.createElement("div");
+      item.className="link-item";
+
+      const title=document.createElement("strong");
+      title.textContent=person.name;
+
+      const description=document.createElement("p");
+      description.className="note";
+      description.textContent="Link secreto individual:";
+
+      const link=document.createElement("p");
+      link.className="note";
+      link.textContent=url.toString();
+
+      const copy=document.createElement("button");
+      copy.className="secondary";
+      copy.textContent="Copiar link de "+person.name;
+      copy.onclick=async()=>{
+        try{
+          await navigator.clipboard.writeText(url.toString());
+          copy.textContent="Link copiado!";
+        }catch{
+          prompt("Copie o link:",url.toString());
+        }
+      };
+
+      item.append(title,description,link,copy);
+      container.appendChild(item);
+    });
+
+    document.getElementById("password").value="";
+  }catch(error){
+    message("adminMessage",error.message,true);
+  }finally{
+    button.disabled=false;
+    button.textContent="Realizar sorteio 🎲";
+  }
+}
+
+async function reveal(){
+  const token=new URLSearchParams(window.location.search).get("token");
+
+  if(!token){
+    message("participantMessage","Você precisa acessar seu link individual enviado pelo organizador.",true);
+    return;
+  }
+
+  const button=document.querySelector("#participant .primary");
+  button.disabled=true;
+  button.textContent="Consultando resultado...";
+
+  try{
+    const data=await callFunction({action:"reveal",token});
+    const result=document.getElementById("result");
+    result.innerHTML="";
+
+    const box=document.createElement("div");
+    box.className="result";
+
+    const greeting=document.createElement("p");
+    greeting.textContent=data.participant+", seu amigo secreto é:";
+
+    const name=document.createElement("strong");
+    name.textContent=data.friend;
+
+    box.append(greeting,name);
+    result.appendChild(box);
+
+    message("participantMessage","Boa sorte na escolha do presente!");
+  }catch(error){
+    message("participantMessage",error.message,true);
+  }finally{
+    button.disabled=false;
+    button.textContent="Revelar meu amigo secreto 🎁";
+  }
+}
+
+const token=new URLSearchParams(window.location.search).get("token");
+if(token){
+  showPanel("participant");
+  document.getElementById("normalTabs").style.display="none";
+}
+</script>
 </body>
 </html>
